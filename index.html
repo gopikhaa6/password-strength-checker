@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Password Strength Checker</h1>
+    <p class="subtitle">Client-side evaluation — nothing leaves your browser.</p>
+
+    <label for="passwordInput" class="sr-only">Enter password</label>
+    <div class="input-group">
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Type a password to test..."
+        autocomplete="off"
+      />
+      <button type="button" id="toggleVisibility" aria-label="Show password">
+        Show
+      </button>
+    </div>
+
+    <div class="meter-wrapper" aria-hidden="true">
+      <div class="meter-bar" id="meterBar"></div>
+    </div>
+
+    <div class="status-row">
+      <span id="strengthLabel">Strength: —</span>
+      <span id="entropyLabel">Entropy: 0 bits</span>
+    </div>
+
+    <ul class="checklist" id="checklist">
+      <li id="rule-length" class="invalid">At least 12 characters</li>
+      <li id="rule-lower" class="invalid">Lowercase letter (a–z)</li>
+      <li id="rule-upper" class="invalid">Uppercase letter (A–Z)</li>
+      <li id="rule-number" class="invalid">Number (0–9)</li>
+      <li id="rule-symbol" class="invalid">Special symbol (!@#$...)</li>
+      <li id="rule-common" class="invalid">Not a common/sequential pattern</li>
+    </ul>
+
+    <div class="actions">
+      <button type="button" id="generateBtn">Generate Strong Password</button>
+      <button type="button" id="copyBtn" class="secondary">Copy</button>
+    </div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
